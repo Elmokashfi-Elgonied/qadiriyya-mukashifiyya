@@ -87,80 +87,24 @@ document.addEventListener('play', function (event) {
   }
 }, true);
 
-// Visitor statistics: Google is not contacted unless the visitor opts in.
+// Cookie-free visit statistics. Honor explicit opt-outs from the old counter, and
+// omit query strings, hashes and the referring page from analytics.
 (function () {
-  var id = 'G-E8486ZL9H4';
-  if (!/^G-[A-Z0-9]+$/.test(id)) return;
-  var key = 'qad-analytics-consent-v1';
-  var footer = document.querySelector('.qad-footer');
-  if (!footer) return;
-  var choice = '';
-  try { choice = localStorage.getItem(key) || ''; } catch (e) {}
-  var started = false;
-  function start() {
-    if (started) return;
-    started = true;
-    window['ga-disable-' + id] = false;
-    window.dataLayer = window.dataLayer || [];
-    function tag() { window.dataLayer.push(arguments); }
-    tag('consent', 'default', {analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
-    tag('js', new Date());
-    tag('config', id, {allow_google_signals:false,allow_ad_personalization_signals:false,cookie_expires:15552000,cookie_update:false,cookie_prefix:'qad',cookie_domain:'none',cookie_path:'/qadiriyya-mukashifiyya/',page_location:location.origin+location.pathname,page_referrer:''});
-    var script = document.createElement('script');
-    script.async = true;
-    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
-    document.head.appendChild(script);
-  }
-  function stop() {
-    window['ga-disable-' + id] = true;
-    var domains = ['', '; domain=' + location.hostname, '; domain=.' + location.hostname];
-    document.cookie.split(';').forEach(function (cookie) {
-      var name = cookie.split('=')[0].trim();
-      if (name !== 'qad_ga' && name !== 'qad_ga_' + id.slice(2)) return;
-      domains.forEach(function (domain) { document.cookie = name + '=; Max-Age=0; path=/qadiriyya-mukashifiyya/' + domain; });
-    });
-  }
-  var settings = document.createElement('details');
-  settings.style.cssText = 'max-width:38rem;margin:10px auto;text-align:center;padding:0 12px;color:inherit';
-  var summary = document.createElement('summary');
-  summary.textContent = 'الخصوصية وإحصاءات الزيارة';
-  summary.style.cssText = 'cursor:pointer;min-height:44px;padding:8px 0';
-  settings.appendChild(summary);
-  var note = document.createElement('p');
-  note.textContent = 'الإحصاءات اختيارية. إذا سمحت بها، نستخدم Google Analytics وملفات تعريف الارتباط لمعرفة عدد الزيارات والصفحات المفتوحة والبلد التقريبي ونوع الجهاز. لا نرسل اسمك أو بيانات نموذج الملاحظات إلى الإحصاءات. تقدر تغيّر اختيارك هنا في أي وقت.';
-  settings.appendChild(note);
-  var link = document.createElement('a');
-  link.href = 'https://policies.google.com/privacy?hl=ar';
-  link.rel = 'noopener noreferrer';
-  link.target = '_blank';
-  link.textContent = 'سياسة خصوصية Google';
-  var linkLine = document.createElement('p'); linkLine.appendChild(link); settings.appendChild(linkLine);
-  var row = document.createElement('div');
-  row.style.cssText = 'display:flex;flex-wrap:wrap;justify-content:center;gap:10px';
-  var state = document.createElement('p'); state.setAttribute('role','status');
-  function status() {
-    state.textContent = choice === 'yes' ? 'الإحصاءات مفعّلة لهذا المتصفح.' : choice === 'no' ? 'الإحصاءات متوقفة لهذا المتصفح.' : '';
-  }
-  function addButton(text, value) {
-    var button = document.createElement('button');
-    button.className = 'qad-submit'; button.type = 'button'; button.textContent = text;
-    button.addEventListener('click', function () {
-      var wasStarted = started;
-      choice = value;
-      try { localStorage.setItem(key, value); } catch (e) {}
-      if (value === 'yes') { if (wasStarted && window['ga-disable-' + id]) location.reload(); else start(); }
-      else { stop(); }
-      status();
-    });
-    row.appendChild(button);
-  }
-  addButton('السماح بالإحصاءات', 'yes');
-  addButton('من دون إحصاءات', 'no');
-  settings.appendChild(row); settings.appendChild(state);
-  footer.appendChild(settings);
-  settings.open = !choice;
-  status();
-  if (choice === 'yes') start();
+  if (location.search) return; // The vendor script otherwise sends the query string.
+  if (navigator.globalPrivacyControl === true || navigator.doNotTrack === '1' || window.doNotTrack === '1') return;
+  try { if (localStorage.getItem('qad-analytics-consent-v1') === 'no' || localStorage.getItem('skipgc') === 't') return; }
+  catch (e) { return; }
+  window.goatcounter = {
+    path: function () { return location.pathname; },
+    referrer: function () { return ''; },
+    no_events: true
+  };
+  var script = document.createElement('script');
+  script.async = true;
+  script.referrerPolicy = 'no-referrer';
+  script.src = 'https://gc.zgo.at/count.js';
+  script.setAttribute('data-goatcounter', 'https://elmokashfi.goatcounter.com/count');
+  document.head.appendChild(script);
 })();
 
 // Search stays in the browser. The index contains only published site content.

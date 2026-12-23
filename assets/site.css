@@ -1,5 +1,5 @@
-@font-face { font-family: Qad Naskh; src: url('./type/NotoNaskhArabic-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
-@font-face { font-family: Qad Naskh; src: url('./type/NotoNaskhArabic-Bold.ttf') format('truetype'); font-weight: 700; font-display: swap; }
+@font-face { font-family: Qad Naskh; src: url('./type/NotoNaskhArabic-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: Qad Naskh; src: url('./type/NotoNaskhArabic-Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
 html, body, #root { margin: 0; min-height: 100%; }
 *, *::before, *::after { box-sizing: border-box; }
 body { background: #f6f2e9; }

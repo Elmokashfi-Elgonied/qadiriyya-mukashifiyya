@@ -16,6 +16,9 @@
 <meta name="theme-color" content="#0d2a23">
 <link rel="stylesheet" href="../assets/site.css">
 <script defer src="../assets/site.js"></script>
+<style>
+.qad-feedback.qad-fb-v2{max-width:680px}.qad-fb-v2 .qad-feedback-form{gap:12px}.qad-fb-fields{border:0;padding:0;margin:0;min-inline-size:0;display:grid;gap:13px 16px}.qad-fb-fields>div{display:grid;align-content:start;gap:5px;min-inline-size:0}.qad-fb-fields label{margin:0;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.qad-fb-fields label span{color:#69552c;font-size:.81em;font-weight:400}.qad-fb-fields select{box-sizing:border-box;width:100%;min-height:48px;border:1px solid #b59859;border-radius:10px;padding:8px 12px;background:#fffdf7;color:#17392e;font:inherit;font-size:18px}.qad-fb-fields select:focus-visible{outline:2px solid #97723a;outline-offset:1px}.qad-fb-v2 .qad-fb-privacy{border-inline-start:3px solid #b89a58;background:#f6f0e1;color:#4e492d;margin:2px 0 0;padding:10px 12px;border-radius:7px;font-size:16px}.qad-fb-v2 .qad-feedback-form .qad-submit{margin:2px 0 0;display:flex;align-items:center;justify-content:center;gap:9px;transition:background .18s ease,transform .18s ease}.qad-fb-v2 .qad-submit:active:not(:disabled){transform:translateY(1px)}.qad-fb-spinner{width:15px;height:15px;box-sizing:border-box;border:2px solid currentColor;border-inline-end-color:transparent;border-radius:50%;animation:qad-fb-spin .8s linear infinite}@keyframes qad-fb-spin{to{transform:rotate(360deg)}}.qad-fb-v2 #fb-error,.qad-fb-v2 .qad-field-error{margin:0;font-size:15px;line-height:1.6}.qad-fb-v2 .qad-fb-closing{border-block-start:1px solid #ddc58b;margin:24px 0 0;padding-block-start:15px;text-align:center;color:#26483a;font-weight:700;text-wrap:balance}@media(min-width:680px){.qad-fb-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.qad-fb-message{grid-column:1/-1}}@media(prefers-reduced-motion:reduce){.qad-fb-v2 .qad-submit,.qad-fb-spinner{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body><div class="qad-site">
 <div class="qad-masthead"><nav class="qad-nav" aria-label="أقسام الموقع"><a href="../index.html">الرئيسية</a><a href="../recordings/index.html">التسجيلات</a><a href="../reciters/index.html">المداح</a><a href="../madih/index.html">ديوان المديح</a><a href="../feedback/index.html" aria-current="page">الملاحظات</a><a href="../creator/index.html">منشئ الموقع</a></nav>
@@ -25,24 +28,76 @@
     </svg><h1 class="file-title">الملاحظات</h1><p>شاركنا ملاحظاتك</p></div>
 </div>
 <main>
-<section class="qad-content qad-feedback" aria-labelledby="qad-feedback-title"><h2 id="qad-feedback-title">اكتب ملاحظاتك</h2><p class="qad-feedback-lead">يسعدنا أن تصلنا ملاحظاتك واقتراحاتك على الموقع. جميع الحقول مطلوبة.</p>
-<div class="qad-feedback-done" role="status" hidden><svg width="34" height="34" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-        <path d="M24 2 30.4 11.6 42 6l-5.6 11.6L46 24l-9.6 6.4L42 42l-11.6-5.6L24 46l-6.4-9.6L6 42l5.6-11.6L2 24l9.6-6.4L6 6l11.6 5.6L24 2Z" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round"/>
-        <path d="m24 12 12 12-12 12-12-12 12-12Z" stroke="currentColor" stroke-width="1"/><circle cx="24" cy="24" r="3.5" fill="currentColor"/>
-    </svg><p>وصلت ملاحظاتك. جزاك الله خيراً.</p><button type="button" class="qad-submit" id="fb-again">إرسال ملاحظة أخرى</button></div>
-<form class="qad-form" id="fb-form" autocomplete="on" data-endpoint="https://api.web3forms.com/submit">
-<input type="hidden" name="access_key" value="ebf2e722-3efd-4b1a-a6a1-0a86f8343d58"><input type="hidden" name="subject" value="ملاحظة جديدة من موقع الطريقة القادرية المكاشفية"><input type="hidden" name="from_name" value="موقع الطريقة القادرية المكاشفية">
-<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" class="qad-honey">
-<label for="fb-name">الاسم الأول</label><input id="fb-name" name="name" type="text" required maxlength="80" autocomplete="given-name">
-<label for="fb-phone">رقم الهاتف</label><input id="fb-phone" name="phone" type="tel" required dir="ltr" inputmode="tel" maxlength="25" pattern="[+0-9 ()\-]{6,25}" title="أرقام فقط، ويمكن أن تبدأ بعلامة +" autocomplete="tel">
-<label for="fb-email">البريد الإلكتروني</label><input id="fb-email" name="email" type="email" required dir="ltr" inputmode="email" maxlength="120" autocomplete="email">
-<label for="fb-message">ملاحظاته</label><textarea id="fb-message" name="message" required rows="7" maxlength="3000"></textarea>
-<button type="submit" class="qad-submit" id="fb-send">إرسال</button><p class="qad-form-error" id="fb-error" role="alert" hidden>تعذّر الإرسال. تأكد من اتصالك بالإنترنت وحاول مرة أخرى.</p>
-</form></section>
+<section class="qad-content qad-feedback qad-fb-v2" aria-labelledby="qad-feedback-title"><h2 id="qad-feedback-title">اكتب ملاحظاتك</h2><p class="qad-feedback-lead">يسعدنا أن تصلنا ملاحظاتك واقتراحاتك. يكفي كتابة اسمك وملاحظتك.</p>
+<form class="qad-form qad-feedback-form" aria-describedby="fb-privacy"><input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+<fieldset class="qad-fb-fields">
+<div><label for="fb-name">الاسم</label><input id="fb-name" name="name" type="text" required maxlength="80" autocomplete="name"></div>
+<div><label for="fb-phone">رقم الهاتف <span>اختياري</span></label><input id="fb-phone" name="phone" type="tel" dir="ltr" maxlength="25" autocomplete="tel" inputmode="tel" aria-describedby="fb-err-phone"><p id="fb-err-phone" class="qad-form-error qad-field-error" hidden>أدخل رقم هاتف صحيحاً من 7 إلى 15 رقماً. يمكنك استخدام + في البداية.</p></div>
+<div><label for="fb-email">البريد الإلكتروني <span>اختياري</span></label><input id="fb-email" name="email" type="email" dir="ltr" maxlength="120" autocomplete="email" inputmode="email" aria-describedby="fb-err-email"><p id="fb-err-email" class="qad-form-error qad-field-error" hidden>أدخل عنوان بريد إلكتروني صحيحاً.</p></div>
+<div><label for="fb-kind">نوع الملاحظة <span>اختياري</span></label><select id="fb-kind"><option value="">اختر إن رغبت</option><option>اقتراح</option><option>تصحيح معلومة</option><option>الإبلاغ عن خطأ</option><option>إضافة تسجيل أو مادة جديدة</option><option>استفسار</option><option>أخرى</option></select></div>
+<div class="qad-fb-message"><label for="fb-message">الملاحظة</label><textarea id="fb-message" name="message" required rows="7" maxlength="3000"></textarea></div></fieldset>
+<p id="fb-privacy" class="qad-fb-privacy">بيانات التواصل لا تظهر للعامة وتُستخدم فقط للرد عند الحاجة. لا تُنشر الملاحظات تلقائياً.</p>
+<button type="button" id="fb-send" class="qad-submit"><span class="qad-fb-spinner" aria-hidden="true" hidden></span><span class="qad-fb-send-label">إرسال الملاحظة</span></button>
+<p class="qad-form-error" id="fb-error" role="alert" hidden></p></form><noscript><p>يلزم تشغيل JavaScript لإرسال الملاحظة.</p></noscript>
+<div class="qad-feedback-done" tabindex="-1" hidden><p role="status">وصلت ملاحظتك إلى نظام الاستقبال. شكراً لك، وجزاك الله خيراً.</p><button type="button" class="qad-submit" id="fb-again">إرسال ملاحظة أخرى</button></div>
+<p class="qad-fb-closing">بملاحظاتكم واقتراحاتكم نساهم معاً في حفظ هذا التراث وتطوير الموقع وخدمة محبيه</p></section>
 </main>
 <footer class="qad-footer"><div class="qad-footer-mark"><svg width="20" height="20" viewBox="0 0 48 48" fill="none" aria-hidden="true">
         <path d="M24 2 30.4 11.6 42 6l-5.6 11.6L46 24l-9.6 6.4L42 42l-11.6-5.6L24 46l-6.4-9.6L6 42l5.6-11.6L2 24l9.6-6.4L6 6l11.6 5.6L24 2Z" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round"/>
         <path d="m24 12 12 12-12 12-12-12 12-12Z" stroke="currentColor" stroke-width="1"/><circle cx="24" cy="24" r="3.5" fill="currentColor"/>
     </svg><p class="file-closing">الطريقة القادرية المكاشفية</p></div></footer>
-</div></body>
+</div><script>
+function mountFeedback(root, key) {
+  const get = s => root.querySelector(s);
+  const form = get('form'), fields = get('fieldset'), send = get('#fb-send');
+  const name = get('#fb-name'), phone = get('#fb-phone'), email = get('#fb-email'), message = get('#fb-message');
+  const err = get('#fb-error'), done = get('.qad-feedback-done'), again = get('#fb-again');
+  const lab = get('.qad-fb-send-label'), spinner = get('.qad-fb-spinner');
+  const store = 'qad-feedback-recent';
+  let sending = false, stopped = false, controller, lastAccepted = 0;
+  try { lastAccepted = Number(sessionStorage.getItem(store)) || 0; } catch {}
+  const error = text => { err.textContent = text; err.hidden = !text; };
+  const format = (input, box, ok) => {
+    input.setCustomValidity(!input.value.trim() || ok ? '' : box.textContent);
+    box.hidden = input.validity.valid;
+    if (input.validity.valid) input.removeAttribute('aria-invalid'); else input.setAttribute('aria-invalid','true');
+  };
+  const validate = () => {
+    const tel = phone.value.trim().replace(/[٠-٩۰-۹]/g,c=>String(c.charCodeAt(0)&15));
+    const dial = tel.replace(/[\s().-]/g,'');
+    format(phone,get('#fb-err-phone'),/^\+?[0-9]{7,15}$/.test(dial) && /^\+?[0-9\s().-]+$/.test(tel));
+    format(email,get('#fb-err-email'),!email.validity.typeMismatch && /^[^@\s]+@[^@\s.]+(?:\.[^@\s.]+)+$/.test(email.value.trim()));
+    name.setCustomValidity(name.value && !name.value.trim()?'أدخل اسمك.':'');
+    message.setCustomValidity(message.value && !message.value.trim()?'اكتب ملاحظتك.':'');
+    return dial;
+  };
+  const submit = async event => {
+    event.preventDefault(); if (sending || form.hidden || stopped) return;
+    const dial=validate(); if (!form.reportValidity() || get('[name=botcheck]').checked) return;
+    if (Date.now()-lastAccepted<15000) { error('تم إرسال ملاحظة للتو. انتظر قليلاً قبل إرسال ملاحظة أخرى.'); return; }
+    const data={access_key:key,subject:'ملاحظة جديدة من موقع الطريقة القادرية المكاشفية',from_name:'موقع الطريقة القادرية المكاشفية',name:name.value.trim(),message:message.value.trim()};
+    if(phone.value.trim())data.phone=dial; if(email.value.trim())data.email=email.value.trim();
+    const kind=get('#fb-kind').value;if(kind)data['نوع الملاحظة']=kind;
+    sending=true;send.disabled=true;fields.disabled=true;form.setAttribute('aria-busy','true');error('');spinner.hidden=false;lab.textContent='جارٍ الإرسال…';
+    controller=new AbortController(); const timeout=setTimeout(()=>controller.abort(),18000);
+    try {
+      const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data),signal:controller.signal});
+      const j=await r.json(); if(!r.ok || (j.success!==true && j.success!=='true'))throw Error('Unconfirmed');
+      if(stopped)return;
+      lastAccepted=Date.now();try{sessionStorage.setItem(store,String(lastAccepted));}catch{}
+      form.reset();validate();form.hidden=true;done.hidden=false;done.focus();
+    }catch{
+      if(!stopped)error('لم نتمكن من تأكيد إرسال ملاحظتك. النص ما زال موجوداً. تحقق من الاتصال ثم حاول مرة أخرى.');
+    }finally{
+      clearTimeout(timeout);sending=false;send.disabled=false;fields.disabled=false;lab.textContent='إرسال الملاحظة';spinner.hidden=true;form.removeAttribute('aria-busy');
+    }
+  };
+  const enter=e=>{if(!e.isComposing&&e.key==='Enter'&&[name,phone,email].includes(e.target))submit(e);};
+  const reset=()=>{done.hidden=true;form.hidden=false;name.focus();};
+  form.addEventListener('submit',submit);form.addEventListener('input',validate);form.addEventListener('keydown',enter);send.addEventListener('click',submit);again.addEventListener('click',reset);
+  return ()=>{stopped=true;controller?.abort();form.removeEventListener('submit',submit);form.removeEventListener('input',validate);form.removeEventListener('keydown',enter);send.removeEventListener('click',submit);again.removeEventListener('click',reset);};
+}
+
+mountFeedback(document.querySelector(".qad-fb-v2"),"ebf2e722-3efd-4b1a-a6a1-0a86f8343d58");
+</script></body>
 </html>

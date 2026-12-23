@@ -45,3 +45,19 @@ document.addEventListener('click', async function (event) {
   if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistrations().then(function (list) { list.forEach(function (r) { r.unregister(); }); }).catch(function () {});
   if (window.caches) caches.keys().then(function (keys) { keys.forEach(function (k) { if (k.indexOf('qad-') === 0) caches.delete(k); }); }).catch(function () {});
 })();
+
+// Poems behave as an accordion: opening one closes the others.
+(function () {
+  var list = document.querySelector('.qad-poems-list');
+  if (!list) return;
+  list.addEventListener('click', function (event) {
+    var summary = event.target.closest ? event.target.closest('summary') : null;
+    if (!summary || !list.contains(summary)) return;
+    event.preventDefault();
+    var current = summary.parentNode, willOpen = !current.open;
+    var all = list.querySelectorAll('details.qad-poem');
+    for (var i = 0; i < all.length; i++) all[i].open = false;
+    current.open = willOpen;
+    if (willOpen) setTimeout(function () { try { current.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) { current.scrollIntoView(); } }, 30);
+  });
+})();

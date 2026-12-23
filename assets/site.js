@@ -173,12 +173,16 @@ document.addEventListener('play', function (event) {
 
 ;(function () {
   var footer = document.querySelector('.qad-footer');
-  if (!footer) return;
-  var credit = document.createElement('small');
-  credit.className = 'qad-footer-credit';
-  credit.dir = 'rtl';
-  credit.textContent = 'جميع الحقوق محفوظة © المكاشفي الجنيد أحمد صالح 2026';
-  Object.assign(credit.style, {display:'block', textAlign:'center', boxSizing:'border-box', flex:'0 0 100%', width:'100%', marginBlockStart:'5px', fontSize:'0.875rem', color:'var(--qad-muted, #65513c)'});
-  footer.style.flexWrap = 'wrap';
-  footer.appendChild(credit);
+  var source = document.currentScript;
+  if (!footer || !footer.querySelector('.qad-footer-mark') || !source || !source.src) return;
+  footer.classList.add('qad-footer-signature');
+  var old = footer.querySelector('.qad-home-creator');
+  if (old) old.remove();
+  var signer = document.createElement('div'); signer.className = 'qad-footer-signer';
+  var anchor = document.createElement('a'); anchor.className = 'qad-footer-name';
+  anchor.href = new URL('../creator/index.html', source.src).href; anchor.textContent = "المكاشفي الجنيد أحمد صالح";
+  var credit = document.createElement('small'); credit.className = 'qad-footer-credit'; credit.textContent = "جميع الحقوق محفوظة © المكاشفي الجنيد أحمد صالح 2026";
+  signer.append(anchor,credit); footer.appendChild(signer);
+  var style = document.createElement('style'); style.textContent = "\n.qad-site .qad-footer.qad-footer-signature{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;justify-content:center;align-items:center;gap:12px 30px;padding:20px max(20px,calc((100% - 1000px)/2)) 21px;background:#f6efde;border-block-start:1px solid #d8c6a0;color:#684e26;text-align:center}\n.qad-footer-signature .qad-footer-mark{gap:8px;min-width:0;align-items:center;justify-content:center}\n.qad-footer-signature .qad-footer-mark svg{color:#8b6d38;flex:0 0 auto}.qad-site .qad-footer-signature .file-closing{margin:0;color:#234436;font-size:1.02rem;font-weight:700}\n.qad-footer-signer{min-width:0;display:grid;justify-items:center;gap:0}.qad-footer-signature .qad-footer-name{display:inline-flex;align-items:center;min-height:44px;color:#765820;font-weight:700;font-size:clamp(1.22rem,2.7vw,1.63rem);line-height:1.25;text-decoration-color:#b08f53;text-decoration-thickness:1px;text-underline-offset:.25em;text-wrap:balance}.qad-footer-signature .qad-footer-name:hover{color:#4f3a17}.qad-footer-signature .qad-footer-name:focus-visible{outline:2px solid #775b29;outline-offset:3px;border-radius:2px}.qad-footer-signature .qad-footer-credit{display:block;font-size:.8rem;color:#4b5245;margin:0;line-height:1.5;text-wrap:balance}\n@media(min-width:640px){.qad-site .qad-footer.qad-footer-signature{grid-template-columns:minmax(0,1fr) minmax(0,1fr);justify-items:start;min-height:100px}.qad-footer-signature .qad-footer-signer{justify-self:end;justify-items:end;text-align:end}}\n";
+  document.head.appendChild(style);
 })()

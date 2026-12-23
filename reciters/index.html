@@ -29,12 +29,28 @@
 <section class="qad-content qad-archive-index"><h2>صفحات المداح</h2><ul class="qad-reciters qad-reciter-cards">
 <li><a class="qad-reciter" href="al-mukashifi/index.html"><img alt="" class="qad-reciter-badge" decoding="async" height="52" src="../assets/reciter-al-mukashifi.webp" width="52"/><span class="qad-reciter-copy"><strong>الخليفة الشيخ المكاشفي الهواري</strong><span>التسجيلات الصوتية<small class="qad-reciter-count">١٩ تسجيلاً</small></span></span><span aria-hidden="true" class="qad-arrow">←</span></a></li>
 <li><a class="qad-reciter" href="al-nazir/index.html"><img alt="" class="qad-reciter-badge" decoding="async" height="52" src="../assets/reciter-al-nazir.webp" width="52"/><span class="qad-reciter-copy"><strong>الشيخ النزير الهواري</strong><span>التسجيلات الصوتية<small class="qad-reciter-count">١٨ تسجيلاً</small></span></span><span aria-hidden="true" class="qad-arrow">←</span></a></li>
-<li><a class="qad-reciter" href="sahl/index.html"><span aria-hidden="true" class="qad-reciter-badge">٠٣</span><span class="qad-reciter-copy"><strong>الشيخ سهل الهواري</strong><span>التسجيلات الصوتية<small class="qad-reciter-count">تسجيلان</small></span></span><span aria-hidden="true" class="qad-arrow">←</span></a></li>
+<li><a class="qad-reciter" href="sahl/index.html"><span aria-hidden="true" class="qad-reciter-badge">٠٣</span><span class="qad-reciter-copy"><strong>الشيخ سهل الهواري</strong><span>التسجيلات الصوتية<small class="qad-reciter-count" id="sahl-recordings-count" aria-live="polite">عرض التسجيلات</small></span></span><span aria-hidden="true" class="qad-arrow">←</span></a></li>
 </ul></section>
 </main>
 <footer class="qad-footer"><div class="qad-footer-mark"><svg width="20" height="20" viewBox="0 0 48 48" fill="none" aria-hidden="true">
         <path d="M24 2 30.4 11.6 42 6l-5.6 11.6L46 24l-9.6 6.4L42 42l-11.6-5.6L24 46l-6.4-9.6L6 42l5.6-11.6L2 24l9.6-6.4L6 6l11.6 5.6L24 2Z" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round"/>
         <path d="m24 12 12 12-12 12-12-12 12-12Z" stroke="currentColor" stroke-width="1"/><circle cx="24" cy="24" r="3.5" fill="currentColor"/>
     </svg><p class="file-closing">الطريقة القادرية المكاشفية</p></div></footer>
-</div></body>
+</div><script>
+(() => {
+  const output = document.getElementById('sahl-recordings-count');
+  const href = new URL('sahl/index.html', window.location.href);
+  if (!output || href.origin !== window.location.origin) return;
+  fetch(href, { cache: 'no-cache', credentials: 'same-origin', redirect: 'error' })
+    .then(response => { if (!response.ok) throw Error('unavailable'); return response.text(); })
+    .then(text => {
+      const doc = new DOMParser().parseFromString(text, 'text/html');
+      const tracks = doc.querySelector('.qad-audio-list .qad-audio-tracks');
+      if (!tracks) return;
+      const count = [...tracks.children].filter(card => card.classList.contains('qad-recording') && card.querySelector('audio[src]')).length;
+      const number = new Intl.NumberFormat('ar-SD', { numberingSystem: 'arab' }).format(count);
+      output.textContent = count === 1 ? 'تسجيل واحد' : count === 2 ? 'تسجيلان' : count >= 3 && count <= 10 ? number + ' تسجيلات' : number + ' تسجيلاً';
+    }).catch(() => {});
+})();
+</script></body>
 </html>

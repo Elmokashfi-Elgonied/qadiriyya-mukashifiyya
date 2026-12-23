@@ -226,3 +226,15 @@ document.addEventListener('play', function (event) {
   d.querySelector('.qad-search-close').addEventListener('click',()=>d.close());
   input.addEventListener('input',run);run();
 })();
+
+;(function () {
+  var footer = document.querySelector('.qad-footer');
+  if (!footer) return;
+  var credit = document.createElement('small');
+  credit.className = 'qad-footer-credit';
+  credit.dir = 'rtl';
+  credit.textContent = 'جميع الحقوق محفوظة © المكاشفي الجنيد أحمد صالح 2026';
+  Object.assign(credit.style, {display:'block', textAlign:'center', boxSizing:'border-box', flex:'0 0 100%', width:'100%', marginBlockStart:'5px', fontSize:'0.875rem', color:'var(--qad-muted, #65513c)'});
+  footer.style.flexWrap = 'wrap';
+  footer.appendChild(credit);
+})()

@@ -1,0 +1,114 @@
+name: Copy original Sheikh video from site mirror
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  copy:
+    if: github.repository == 'Elmokashfi-Elgonied/qadiriyya-mukashifiyya' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - name: Read the published MP4 from the public mirror site
+        shell: bash
+        run: |
+          set -euo pipefail
+          command -v google-chrome
+          node --version
+          cat >/tmp/qad-public-copy.mjs <<'PUBLICQAD'
+          import { spawn } from 'node:child_process';
+          import { fsyncSync, closeSync, openSync, writeSync, readFileSync } from 'node:fs';
+          import { setTimeout as nap } from 'node:timers/promises';
+          const OF='https://files.instinct.com/vasfzy6yef94';
+          const expected=15558932;
+          const path='/tmp/qad-mirror-original.mp4';
+          const chrome=spawn('google-chrome',['--headless=new','--no-sandbox','--disable-dev-shm-usage','--remote-allow-origins=*','--remote-debugging-port=0','--user-data-dir=/tmp/qad-public-file-chrome','about:blank'],{stdio:'ignore'});
+          let ws;
+          async function wait(fn,until){while(Date.now()<until){try{const x=await fn();if(x)return x;}catch{}await nap(650);}throw new Error('Timed out waiting for the public hosted page or media');}
+          try {
+           const [port,endpoint]=await wait(()=>readFileSync('/tmp/qad-public-file-chrome/DevToolsActivePort','utf8').trim().split('\n'),Date.now()+15000);
+           ws=new WebSocket('ws://127.0.0.1:'+port+endpoint);
+           await new Promise((ok,reject)=>{ws.addEventListener('open',ok,{once:true});ws.addEventListener('error',reject,{once:true});});
+           let n=0;const pending=new Map();
+           ws.addEventListener('message',e=>{const a=JSON.parse(e.data); const p=pending.get(a.id); if(!p)return;pending.delete(a.id);a.error?p.reject(new Error(a.error.message)):p.ok(a.result);});
+           const send=(method,params={},sessionId)=>new Promise((ok,reject)=>{const id=++n;pending.set(id,{ok,reject});ws.send(JSON.stringify({method,params,id,...(sessionId&&{sessionId})}));});
+           const tabs=async()=> (await send('Target.getTargets')).targetInfos;
+           const attach=async id=>(await send('Target.attachToTarget',{targetId:id,flatten:true})).sessionId;
+           const top=await attach((await tabs()).find(t=>t.type==='page').targetId);
+           const evalAt=async (expression,sid,ctx)=>{
+            const a=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true,userGesture:true,...(ctx&&{contextId:ctx})},sid);
+            if(a.exceptionDetails)throw new Error('The public page script did not return a result');
+            return a.result.value;
+           };
+           await send('Page.enable',{},top);await send('Page.navigate',{url:OF},top);
+           const deadline=Date.now()+190000;
+           const attached=new Map();
+           const found=await wait(async()=>{
+             for(const t of await tabs()) {
+               if(t.type!=='iframe'||!/^https:\/\/[^/]+\.instinctusercontent\.com\//.test(t.url)) continue;
+               const sid=attached.get(t.targetId)||await attach(t.targetId);attached.set(t.targetId,sid);
+               if(await evalAt('[...document.querySelectorAll("a")].some(a=>a.textContent.trim()==="التسجيلات")',sid))return {sid};
+             }
+             const tf=(await send('Page.getFrameTree',{},top)).frameTree;
+             for(const t of tf.childFrames||[]){
+               if(!/^https:\/\/[^/]+\.instinctusercontent\.com\//.test(t.frame.url))continue;
+               let ctx=attached.get(t.frame.id); if(!ctx){ctx=(await send('Page.createIsolatedWorld',{frameId:t.frame.id,worldName:'qadPublicMedia'},top)).executionContextId;attached.set(t.frame.id,ctx);}
+               if(await evalAt('[...document.querySelectorAll("a")].some(a=>a.textContent.trim()==="التسجيلات")',top,ctx))return {sid:top,ctx};
+             }
+           },deadline);
+           const read=expr=>evalAt(expr,found.sid,found.ctx);
+           await read('[...document.querySelectorAll("a")].find(a=>a.textContent.trim()==="التسجيلات").click()');
+           const meta=await wait(()=>read('(()=>{const v=[...document.querySelectorAll("video")].find(v=>v.getAttribute("aria-label")==="دعوة الشيخ في داخل المسجد مع الفقراء والمريدين"); if(!v||!v.currentSrc.startsWith("blob:")||v.readyState<2)return null;globalThis.qadOriginalVideoSrc=v.currentSrc;return {w:v.videoWidth,h:v.videoHeight,d:v.duration};})()'),deadline);
+           if(meta.w!==480 || meta.h!==360 || Math.abs(meta.d-204.6839)>0.02)throw new Error('The published player does not match the requested MP4');
+           const total=await read('(async()=>{const r=await fetch(globalThis.qadOriginalVideoSrc);if(!r.ok)return 0;globalThis.qadOriginalVideo=await r.blob();return globalThis.qadOriginalVideo.size;})()');
+           if(total!==expected)throw new Error('Published asset is not the expected file size');
+           const fd=openSync(path,'wx');
+           try {
+            for(let a=0;a<total;a+=524288){
+              const b=Math.min(a+524288,total);
+              const encoded=await read(`new Promise((ok,fail)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.onerror=fail;r.readAsDataURL(globalThis.qadOriginalVideo.slice(${a},${b}));})`);
+              const bytes=Buffer.from(encoded,'base64');
+              if(bytes.length!==b-a)throw new Error('The public file download ended early');
+              if(writeSync(fd,bytes)!==bytes.length)throw new Error('A file write ended early');
+            }
+            fsyncSync(fd);
+           } finally {closeSync(fd);}
+           console.log('Read and saved the original MP4 from the published public player.');
+          }finally {ws?.close();chrome.kill();}
+          PUBLICQAD
+          node /tmp/qad-public-copy.mjs
+      - name: Verify the original, then commit only this file
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GIT_TERMINAL_PROMPT: 0
+        run: |
+          set -euo pipefail
+          umask 077
+          d=$(mktemp -d)
+          trap 'rm -rf "$d"' EXIT
+          cat >"$d/askpass" <<'AUTHQAD'
+          #!/bin/sh
+          case "$1" in
+            *Username*) printf '%s\n' x-access-token ;;
+            *Password*) printf '%s\n' "$GH_TOKEN" ;;
+            *) exit 1 ;;
+          esac
+          AUTHQAD
+          chmod 700 "$d/askpass"
+          export GIT_ASKPASS="$d/askpass"
+          git clone --filter=blob:none --sparse --depth=1 --branch main https://github.com/Elmokashfi-Elgonied/qadiriyya-mukashifiyya.git "$d/repo"
+          cd "$d/repo"
+          git sparse-checkout set videos
+          path=videos/sheikh-ahmad-dua-masjid.mp4
+          test "$(wc -c </tmp/qad-mirror-original.mp4)" -eq 15558932
+          test "$(git hash-object /tmp/qad-mirror-original.mp4)" = 7f8a1facbd5d28326aff53df2cb7708772cc48d4
+          if [ -e "$path" ]; then
+            cmp "$path" /tmp/qad-mirror-original.mp4
+            echo 'The matching original is already in the repository.'
+            exit 0
+          fi
+          install -D -m 644 /tmp/qad-mirror-original.mp4 "$path"
+          git add -- "$path"
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Add original Sheikh Ahmad video recording'
+          git push origin HEAD:refs/heads/main

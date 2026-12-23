@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://elmokashfi-elgonied.github.io/qadiriyya-mukashifiyya/sitemap.xml

@@ -16,6 +16,36 @@
 <meta name="theme-color" content="#0d2a23">
 <link rel="stylesheet" href="../assets/site.css">
 <script defer src="../assets/site.js"></script>
+<style>
+.qad-profile { display:grid; gap:18px; }
+.qad-profile-intro { display:grid; align-items:center; justify-items:center; gap:16px; padding:clamp(18px,4vw,30px); border:1px solid #d8c89d; border-radius:18px; background:#f7f0df; text-align:center; }
+.qad-profile-intro .qad-creator-portrait { margin:0; width:min(100%,154px); }
+.qad-profile-intro h2 { margin:0; font-size:clamp(26px,5vw,38px); line-height:1.26; }
+.qad-site .qad-profile-kicker { color:#725619; font-size:16px; font-weight:700; margin-block-end:4px; }
+.qad-site .qad-profile-roman,.qad-site .qad-profile-headline { font-size:14px; line-height:1.7; margin-block-start:7px; color:#405c4c; }
+.qad-profile-roman { font-weight:700; }
+.qad-profile-section { min-width:0; padding:clamp(16px,4vw,25px); border:1px solid #ddd1af; border-radius:14px; background:#fffcf3; }
+.qad-profile-section h2 { margin:0 0 9px; font-size:25px; line-height:1.35; }
+.qad-profile-section h3 { margin:0 0 6px; font-size:20px; line-height:1.45; }
+.qad-site .qad-profile-section p { line-height:1.66; font-size:18px; margin-block:0 7px; }
+.qad-site .qad-profile-section p:last-child { margin-block-end:0; }
+.qad-profile-section ul { margin:0; padding-inline-start:22px; }
+.qad-profile-section li { line-height:1.7; font-size:17px; }
+.qad-profile .qad-latin { overflow-wrap:anywhere; }
+.qad-profile-credentials,.qad-profile-languages,.qad-profile-skills,.qad-profile-contact { display:grid; gap:12px; }
+.qad-profile-language,.qad-profile-skill { padding:10px 12px; background:#f6efdf; border-radius:9px; min-width:0; }
+.qad-profile-muted,.qad-site .qad-profile-section .qad-profile-footnote { color:#5f5332; font-size:16px; }
+.qad-site .qad-profile-section .qad-profile-footnote { margin-block-start:10px; }
+.qad-profile-contact a { min-height:56px; display:flex; align-items:center; color:#153e2c; gap:12px; min-width:0; padding:9px 12px; border:1px solid #d0be90; border-radius:9px; text-decoration:none; }
+.qad-profile-contact a:hover,.qad-profile-contact a:focus-visible { background:#f1ead6; text-decoration:underline; }
+.qad-profile-contact a:focus-visible { outline:2px solid #856624; outline-offset:2px; }
+.qad-profile-contact a > svg { flex:none; }
+.qad-profile-contact a > span { min-width:0; line-height:1.32; }
+.qad-profile-contact-value { display:block; margin-block-start:3px; font-size:14px; }
+.qad-profile-dua { margin-block-start:2px; text-align:center; }
+@media (min-width:590px) { .qad-profile-intro { grid-template-columns:154px minmax(0,1fr); text-align:start; gap:25px; justify-items:start; } .qad-profile-credentials { grid-template-columns:repeat(2,minmax(0,1fr)); } .qad-profile-skills,.qad-profile-languages { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media (min-width:730px) { .qad-profile-contact { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+</style>
 </head>
 <body><div class="qad-site">
 <div class="qad-masthead"><nav class="qad-nav" aria-label="أقسام الموقع"><a href="../index.html">الرئيسية</a><a href="../recordings/index.html">التسجيلات</a><a href="../reciters/index.html">المداح</a><a href="../madih/index.html">ديوان المديح</a><a href="../feedback/index.html">الملاحظات</a><a href="../creator/index.html" aria-current="page">منشئ الموقع</a></nav>
@@ -25,27 +55,24 @@
     </svg><h1 class="file-title">منشئ الموقع</h1><p>المكاشفي الجنيد أحمد صالح</p></div>
 </div>
 <main>
-<section class="qad-content qad-creator"><figure class="qad-creator-portrait"><img src="../assets/photos/site-creator.jpg" alt="صورة المكاشفي الجنيد أحمد صالح" width="1122" height="1402"></figure><div class="qad-creator-copy">
-            <h2 id="qad-creator-title">نبذة</h2>
-            <ul class="qad-creator-lines">
-                <li class="qad-creator-name">المكاشفي الجنيد أحمد صالح</li>
-                <li>حفيد الشيخ أحمد صالح الهواري رحمه الله</li>
-                <li>مبرمج ويب</li>
-                <li>دارس كورسات <span class="qad-latin" dir="ltr">CCNA</span> و<span class="qad-latin" dir="ltr">MCSA</span> في الشبكات</li>
-                <li>ولي خبرة واسعة في لغات برمجة الويب ولغة <span class="qad-latin" dir="ltr">C#</span></li>
-                <li>وحالياً بتعلم لغة بايثون</li>
-                <li>وأدرس بكالوريوس المحاسبة في جامعة كردفان</li>
-            </ul>
-            <dl class="qad-contact">
-                <div><dt>الهاتف:</dt><dd><a href="tel:+249100010785" dir="ltr">+249100010785</a></dd></div>
-                <div><dt>البريد الإلكتروني:</dt><dd><a href="mailto:elmokashfielgonied@gmail.com" dir="ltr">elmokashfielgonied@gmail.com</a></dd></div>
-            </dl>
-            <div class="qad-creator-dua">
+<div class="qad-content qad-profile">
+    <section class="qad-profile-intro" aria-labelledby="qad-profile-1">
+        <figure class="qad-creator-portrait"><img src="../assets/photos/site-creator.jpg" alt="صورة المكاشفي الجنيد أحمد صالح" width="1122" height="1402" /></figure>
+        <div><p class="qad-profile-kicker">المعلومات الشخصية</p><h2 id="qad-profile-1">المكاشفي الجنيد أحمد صالح</h2>
+        <p class="qad-profile-roman"><bdi class="qad-latin" lang="en" dir="ltr">Elmokashfi Elgonied Ahmed Saleh</bdi></p><p class="qad-profile-headline"><bdi class="qad-latin" lang="en" dir="ltr">Accounting Student | Web Developer | Technology Enthusiast</bdi></p></div>
+    </section>
+    <section class="qad-profile-section" aria-labelledby="qad-profile-2"><h2 id="qad-profile-2">نبذة عني</h2><p>أنا المكاشفي الجنيد أحمد صالح، أدرس بكالوريوس المحاسبة بجامعة كردفان. وأنا حفيد الشيخ أحمد صالح الهواري رحمه الله.</p><p>لدي اهتمام بمجالات التكنولوجيا والبرمجة وتطوير مواقع الويب. درست مجال الشبكات وتقنياتها من خلال دورات <bdi class="qad-latin" lang="en" dir="ltr">CCNA</bdi> و<bdi class="qad-latin" lang="en" dir="ltr">MCSA</bdi>، وتعلمت برمجة وتطوير مواقع الويب باستخدام تقنيات متعددة، من بينها <bdi class="qad-latin" lang="en" dir="ltr">C#</bdi>.</p><p>أتعلم حالياً لغة <bdi class="qad-latin" lang="en" dir="ltr">Python</bdi>، وأسعى باستمرار إلى تطوير مهاراتي وتوسيع معرفتي في المجالات الأكاديمية والتقنية.</p></section>
+    <div class="qad-profile-credentials"><section class="qad-profile-section" aria-labelledby="qad-profile-3"><h2 id="qad-profile-3">التعليم الأكاديمي</h2><p><strong>جامعة كردفان</strong><br /><bdi class="qad-latin" lang="en" dir="ltr">University of Kordofan</bdi></p><p><bdi class="qad-latin" lang="en" dir="ltr">Bachelor of Accounting</bdi><br />الحالة الأكاديمية: طالب بكالوريوس</p></section><section class="qad-profile-section" aria-labelledby="qad-profile-4"><h2 id="qad-profile-4">الدورات التدريبية</h2><ul><li><bdi class="qad-latin" lang="en" dir="ltr">CCNA – Cisco Certified Network Associate</bdi></li><li><bdi class="qad-latin" lang="en" dir="ltr">MCSA – Microsoft Certified Solutions Associate</bdi></li></ul></section></div>
+    <section class="qad-profile-section" aria-labelledby="qad-profile-5"><h2 id="qad-profile-5">المهارات</h2><div class="qad-profile-skills"><div class="qad-profile-skill"><h3>البرمجة وتطوير الويب</h3><ul><li><bdi class="qad-latin" lang="en" dir="ltr">C#</bdi></li><li><bdi class="qad-latin" lang="en" dir="ltr">Web Development</bdi></li><li><bdi class="qad-latin" lang="en" dir="ltr">Python</bdi> <span class="qad-profile-muted">(أتعلمها حالياً)</span></li></ul></div><div class="qad-profile-skill"><h3>الشبكات وتقنية المعلومات</h3><ul><li><bdi class="qad-latin" lang="en" dir="ltr">Computer Networking</bdi></li><li><bdi class="qad-latin" lang="en" dir="ltr">Information Technology</bdi></li></ul></div><div class="qad-profile-skill"><h3>المهارات الأكاديمية</h3><ul><li><bdi class="qad-latin" lang="en" dir="ltr">Accounting</bdi></li><li><bdi class="qad-latin" lang="en" dir="ltr">Financial Accounting</bdi></li></ul></div></div></section>
+    <section class="qad-profile-section" aria-labelledby="qad-profile-6"><h2 id="qad-profile-6">المهارات اللغوية</h2><div class="qad-profile-languages"><div class="qad-profile-language"><h3>العربية</h3><p>اللغة الأم</p></div><div class="qad-profile-language"><h3>الإنجليزية</h3><p><strong>الاستماع:</strong> <bdi class="qad-latin" lang="en" dir="ltr">100%</bdi></p><p><strong>التحدث:</strong> أعمل على تطوير مهارات التحدث وتحسين الطلاقة.</p></div><div class="qad-profile-language"><h3>الإسبانية</h3><p><strong>الاستماع:</strong> <bdi class="qad-latin" lang="en" dir="ltr">100%</bdi></p><p><strong>التحدث:</strong> أعمل على تطوير مهارات التحدث وتحسين الطلاقة.</p></div></div><p class="qad-profile-footnote">نسبة <bdi class="qad-latin" lang="en" dir="ltr">100%</bdi> تخص الاستماع فقط.</p></section>
+    <section class="qad-profile-section" aria-labelledby="qad-profile-7"><h2 id="qad-profile-7">الاهتمامات</h2><ul><li>التكنولوجيا والابتكار</li><li>البرمجة</li><li>تعلّم اللغات</li><li>المعرفة المالية والمحاسبية</li><li>التعلّم المستمر وتطوير الذات</li></ul></section>
+    <section class="qad-profile-section" aria-labelledby="qad-profile-8"><h2 id="qad-profile-8">الهدف المهني</h2><p>أطمح إلى بناء مسيرة مهنية متميزة تجمع بين المحاسبة والتكنولوجيا، وتوظيف معارفي الأكاديمية ومهاراتي التقنية في بيئة عمل احترافية، مع مواصلة التعلم واكتساب الخبرات وتطوير قدراتي العلمية والعملية.</p></section>
+    <section class="qad-profile-section" aria-labelledby="qad-profile-9"><h2 id="qad-profile-9">التواصل</h2><div class="qad-profile-contact"><a href="tel:+249100010785"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8.2 3H5a2 2 0 0 0-2 2c0 9 7 16 16 16a2 2 0 0 0 2-2v-3.2l-5-2-1.7 2.3a13 13 0 0 1-6.4-6.4l2.3-1.7-2-5Z" /></svg><span><strong>الهاتف</strong><span class="qad-profile-contact-value"><bdi class="qad-latin" lang="en" dir="ltr">+249100010785</bdi></span></span></a><a href="mailto:elmokashfielgonied@gmail.com"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6" /></svg><span><strong>البريد الإلكتروني</strong><span class="qad-profile-contact-value"><bdi class="qad-latin" lang="en" dir="ltr">elmokashfielgonied@gmail.com</bdi></span></span></a><a href="https://www.facebook.com/elmokashfi.elgonied.ahmed" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.5 21v-8h2.8l.5-3.5h-3.3V7.3c0-1 .3-1.7 1.8-1.7H18V2.5c-.7-.1-1.6-.2-2.6-.2-2.9 0-4.9 1.8-4.9 5v2.2H7.8V13h2.7v8Z" fill="currentColor" stroke="none" /></svg><span><strong>فيسبوك</strong><span class="qad-profile-contact-value">فتح الملف الشخصي</span></span></a></div></section>
+    <div class="qad-creator-dua qad-profile-dua">
                 <p>وأسألكم دعوة صادقة من القلب.</p>
                 <p>قال رسول الله صلى الله عليه وسلم: «دعوة الرجل لأخيه بظهر الغيب مستجابة، وكلما دعا لأخيه بخير قال الملك الموكَّل به: آمين، ولك بمثل».</p>
             </div>
-        </div>
-    </section>
+</div>
 </main>
 <footer class="qad-footer"><div class="qad-footer-mark"><svg width="20" height="20" viewBox="0 0 48 48" fill="none" aria-hidden="true">
         <path d="M24 2 30.4 11.6 42 6l-5.6 11.6L46 24l-9.6 6.4L42 42l-11.6-5.6L24 46l-6.4-9.6L6 42l5.6-11.6L2 24l9.6-6.4L6 6l11.6 5.6L24 2Z" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round"/>

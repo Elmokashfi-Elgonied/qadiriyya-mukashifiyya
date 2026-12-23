@@ -1,0 +1,192 @@
+@font-face { font-family: Qad Naskh; src: url('./type/NotoNaskhArabic-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+@font-face { font-family: Qad Naskh; src: url('./type/NotoNaskhArabic-Bold.ttf') format('truetype'); font-weight: 700; font-display: swap; }
+html, body, #root { margin: 0; min-height: 100%; }
+*, *::before, *::after { box-sizing: border-box; }
+body { background: #f6f2e9; }
+.qad-site { max-width: 1040px; margin-inline: auto; }
+
+.qad-site {
+    --qad-green-deep: #0d2a23; --qad-ink: #18362b;
+    --qad-gold: #d8bd82; --qad-old-gold: #806736; --qad-rule: #ded3b9;
+    --qad-paper: #fcfaf5; --qad-muted: #506057;
+    --qad-font: 'Qad Naskh', 'Noto Naskh Arabic', 'Geeza Pro', 'Traditional Arabic', serif;
+    direction: rtl; color: var(--qad-ink); background: var(--qad-paper);
+    font-family: var(--qad-font); font-size: 19px; line-height: 1.65; letter-spacing: 0;
+}
+.qad-site :is(h1, h2, h3, p, figure) { margin: 0; }
+.qad-site a { color: inherit; }
+.qad-site a:focus-visible, .qad-site summary:focus-visible { outline: 2px solid #97723a; outline-offset: 2px; }
+.qad-site .file-title { color: inherit; font-family: var(--qad-font); font-weight: 700; letter-spacing: 0; line-height: 1.23; text-wrap: balance; }
+.qad-site h2 { font-size: 31px; line-height: 1.35; font-weight: 700; }
+.qad-masthead {
+    color: #fbf4e4; border-block-start: 4px solid #b89a58;
+    background-color: var(--qad-green-deep);
+    background-image: radial-gradient(ellipse at 22% 56%, #27503c 0, rgba(25,64,48,.4) 34%, transparent 73%), url('./photos/lattice.svg');
+    background-size: cover, 84px 84px;
+}
+.qad-nav { display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; gap: 3px; padding: 4px 5px; border-block-end: 1px solid #d8bd8250; color: #efeadb; background: #0d2a23b8; }
+.qad-nav a { display: flex; align-items: center; justify-content: center; min-height: 47px; padding: 7px 7px 4px; text-decoration: none; font-weight: 700; white-space: nowrap; border-block-end: 2px solid transparent; font-size: 16px; line-height: 1.4; }
+.qad-nav a[aria-current='page'], .qad-nav a:hover { border-color: var(--qad-gold); color: #f7d897; }
+.qad-nav a:focus-visible { outline-color: var(--qad-gold); outline-offset: -2px; }
+.qad-hero-body { display: grid; justify-items: center; gap: 25px; padding: 32px 19px 32px; text-align: center; }
+.qad-hero-copy { min-width: 0; }
+.qad-kicker { color: #f2d598; display: flex; justify-content: center; align-items: center; gap: 9px; font-size: 16px; padding-block-end: 9px; }
+.qad-hero-copy .file-title { font-size: clamp(35px, 10.2vw, 50px); }
+.qad-site .qad-hero-name { margin-block-start: 9px; color: #f5d99f; font-weight: 700; font-size: 21px; line-height: 1.45; text-wrap: balance; }
+.qad-site .qad-intro { margin: 12px auto 0; max-width: 33ch; color: #f4e9d3; line-height: 1.6; font-size: 18px; text-wrap: pretty; }
+.qad-portrait { width: min(100%, 194px); }
+.qad-frame { padding: 5px; border: 1px solid #dcbd7a; border-radius: 50%; box-shadow: 0 0 0 4px #d8bd822a, 0 14px 40px #07181380; }
+.qad-frame img { display: block; width: 100%; height: auto; border-radius: 50%; }
+.qad-portrait figcaption { margin-block-start: 12px; color: #eddfbe; font-size: 15px; line-height: 1.45; text-wrap: balance; }
+.qad-banner { display: grid; justify-items: center; gap: 8px; text-align: center; padding: 30px 20px 35px; }
+.qad-banner > svg { color: var(--qad-gold); }
+.qad-banner .file-title { font-size: clamp(37px, 9vw, 56px); }
+.qad-banner p { color: #e9d8b7; font-size: 19px; }
+.qad-content, .qad-bio { max-width: 842px; margin-inline: auto; padding: 36px 21px 44px; }
+.qad-bio { max-width: 747px; }
+.qad-ornament { color: var(--qad-old-gold); display: grid; grid-template-columns: minmax(0, 80px) 28px minmax(0, 80px); gap: 11px; justify-content: center; align-items: center; }
+.qad-ornament span { height: 1px; background: var(--qad-rule); }
+.qad-bio h2 { text-align: center; margin-block: 9px 18px; font-size: 35px; }
+.qad-bio-text { display: grid; gap: 12px; }
+.qad-bio-text .file-p { max-width: none; color: var(--qad-ink); font: 400 20px/1.9 var(--qad-font); letter-spacing: 0; }
+.qad-bio-text .file-p:first-child { font-weight: 700; padding-block: 8px 5px; padding-inline: 12px; background: #f2ecdb; border-inline-start: 2px solid #a98c4c; line-height: 1.55; }
+.qad-recordings { display: grid; gap: 17px; }
+.qad-library { border: 1px solid var(--qad-rule); border-radius: 16px; background: #fffcf6; overflow: hidden; }
+.qad-library h2 { padding: 14px 18px 10px; border-block-end: 1px solid var(--qad-rule); background: #f4efdf; font-size: 25px; }
+.qad-empty { display: grid; justify-items: center; gap: 5px; padding: 24px 12px 25px; border: 1px dashed #c5b58d; border-radius: 16px; text-align: center; background: #f7f2e6; color: var(--qad-muted); line-height: 1.5; font-size: 17px; }
+.qad-library .qad-empty { border: 0; border-radius: 0; background: none; }
+.qad-icon { display: grid; place-items: center; width: 53px; height: 53px; border: 1px solid #ded0a9; border-radius: 50%; background: #f0e8d2; color: #735b2d; margin-block-end: 3px; }
+.qad-empty .qad-empty-title { font-weight: 700; color: var(--qad-ink); font-size: 23px; }
+.qad-reciters { display: grid; gap: 10px; list-style: none; margin: 12px 0 18px; padding: 0; }
+.qad-reciter { min-height: 72px; display: grid; align-items: center; grid-template-columns: 33px minmax(0, 1fr) 20px; gap: 10px; padding: 9px 10px; text-decoration: none; border: 1px solid var(--qad-rule); border-radius: 12px; background: #fffdf7; }
+.qad-reciter:hover { background: #f3eddb; }
+.qad-reciter-number { display: grid; place-items: center; border-radius: 50%; height: 33px; color: var(--qad-old-gold); background: #f0e8d5; font-size: 16px; font-weight: 700; }
+.qad-reciter-copy { display: grid; align-items: start; line-height: 1.42; }
+.qad-reciter-copy strong { font-size: 21px; }
+.qad-reciter-copy > span { color: var(--qad-muted); font-size: 15px; }
+.qad-arrow { color: var(--qad-old-gold); line-height: 1; font-family: sans-serif; }
+.qad-back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 17px; text-underline-offset: 5px; }
+.qad-content h2 + .qad-empty { margin-block-start: 15px; }
+.qad-back + .qad-recordings { margin-block-start: 8px; }
+.qad-recording { padding: 14px 18px; }
+.qad-poems-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.qad-poems-heading > span { color: #695328; background: #f1e8d2; border-radius: 20px; padding: 3px 11px 1px; font-size: 15px; white-space: nowrap; }
+.qad-site .qad-poems-guide { color: var(--qad-muted); font-size: 17px; margin-block: 6px 15px; }
+.qad-poems-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.qad-poem { background: #fffdf7; border: 1px solid var(--qad-rule); border-radius: 12px; }
+.qad-poem summary { display: grid; grid-template-columns: 30px minmax(0,1fr) 20px; gap: 9px; align-items: center; min-height: 56px; padding: 9px 10px; list-style: none; cursor: pointer; font-weight: 700; font-size: 20px; line-height: 1.44; border-radius: 12px; }
+.qad-poem summary::-webkit-details-marker { display: none; }
+.qad-poem summary:hover, .qad-poem[open] > summary { background: #f4eddc; }
+.qad-poem[open] > summary { border-end-start-radius: 0; border-end-end-radius: 0; }
+.qad-poem-number { color: #715a2d; background: #f2e8cd; border-radius: 100%; width: 30px; height: 30px; display: grid; place-items: center; font-size: 15px; }
+.qad-poem-icon { width: 13px; height: 13px; background: linear-gradient(#795f30,#795f30) center / 12px 1.5px no-repeat, linear-gradient(#795f30,#795f30) center / 1.5px 12px no-repeat; justify-self: center; }
+.qad-poem[open] .qad-poem-icon { background-size: 12px 1.5px, 0 0; }
+.qad-poem-body { padding: 12px 10px 16px; border-block-start: 1px solid var(--qad-rule); }
+.qad-poem-actions { display: flex; justify-content: flex-end; padding-block-end: 8px; }
+.qad-site .qad-poem-text { text-align: right; color: var(--qad-ink); font-size: 21px; line-height: 1.57; }
+.qad-poem-text > p { padding: 5px 0; border-block-end: 1px solid #ece4d0; overflow-wrap: anywhere; }
+.qad-poem-text > p:last-child { border-block-end: 0; }
+.qad-verse-pair { display: grid; gap: 2px 22px; }
+@media (min-width: 640px) {
+    .qad-poem summary { padding-inline: 16px; font-size: 22px; }
+    .qad-poem-body { padding-inline: 20px; }
+    .qad-verse-pair { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+.qad-site :is(audio,video) { display: block; max-width: 100%; margin-block-start: 12px; }
+.qad-footer { border-block-start: 1px solid var(--qad-rule); color: var(--qad-old-gold); padding: 14px 18px; display: flex; gap: 9px; justify-content: center; align-items: center; text-align: center; background: #f6f0e1; }
+.qad-footer .file-closing { color: var(--qad-muted); font-size: 15px; }
+@media (min-width: 540px) {
+    .qad-nav { gap: 34px; }
+    .qad-content, .qad-bio { padding-inline: 36px; }
+    .qad-recordings { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .qad-reciter { grid-template-columns: 39px minmax(0,1fr) 25px; gap: 15px; padding-inline: 14px; }
+    .qad-reciter-number { height: 39px; }
+}
+@media (min-width: 720px) {
+    .qad-hero-body { padding: 43px 58px 42px; gap: 42px; grid-template-columns: minmax(0,1fr) minmax(200px, 249px); align-items: center; justify-items: start; text-align: start; }
+    .qad-kicker { justify-content: start; }
+    .qad-hero-copy .file-title { font-size: clamp(49px, 6.1vw, 68px); text-wrap: unset; }
+    .qad-site .qad-hero-name { font-size: 25px; text-wrap: unset; }
+    .qad-site .qad-intro { margin-inline: 0; max-width: 39ch; font-size: 19px; }
+    .qad-portrait { justify-self: center; width: min(100%, 231px); text-align: center; }
+    .qad-bio, .qad-content { padding-block: 42px 53px; }
+    .qad-bio h2 { font-size: 42px; }
+    .qad-bio-text .file-p { font-size: 22px; }
+    .qad-banner { padding-block: 42px 47px; }
+}
+
+.qad-recording h3 { font-size: 22px; line-height: 1.5; }
+.qad-recording audio { width: 100%; }
+
+.qad-footer { flex-wrap: wrap; column-gap: 20px; row-gap: 1px; }
+.qad-footer-mark { display: flex; align-items: center; gap: 9px; }
+.qad-creator { display: grid; justify-items: center; align-items: center; gap: 25px; }
+.qad-creator-portrait { width: min(100%, 264px); padding: 5px; border: 1px solid #ac8a4a; background: #f6efde; border-radius: 16px; }
+.qad-creator-portrait img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.qad-creator-copy { width: 100%; line-height: 1.75; }
+.qad-creator-copy h2 { margin-block-end: 8px; }
+.qad-site .qad-creator-note { color: var(--qad-muted); border-inline-start: 2px solid #ac8a4a; margin-block-start: 14px; padding-inline-start: 9px; font-size: 17px; }
+@media (min-width: 720px) {
+    .qad-creator { grid-template-columns: minmax(190px, 264px) minmax(0,1fr); justify-items: start; gap: 36px; }
+}
+
+.qad-recording + .qad-recording { border-block-start: 1px solid var(--qad-rule); }
+.qad-site .qad-recording-credit { color: var(--qad-muted); font-size: 17px; line-height: 1.5; margin-block-start: 2px; }
+
+/* Responsive and compatibility pass */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+.qad-site img, .qad-site audio { max-width: 100%; }
+.qad-site summary { -webkit-tap-highlight-color: transparent; }
+@media (max-width: 539px) {
+    .qad-nav { gap: 0; padding-inline: 2px; }
+    .qad-nav a { flex: 0 0 33.333%; box-sizing: border-box; min-width: 0; padding-inline: 2px; font-size: 15px; white-space: normal; text-align: center; }
+}
+
+/* Creator page: everything stacked under the photo */
+.qad-creator { grid-template-columns: minmax(0,1fr) !important; justify-items: center !important; }
+.qad-creator-copy { max-width: 560px; text-align: center; }
+.qad-creator-lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.qad-creator-lines li { font-size: 20px; line-height: 1.7; }
+.qad-creator-lines .qad-creator-name { font-weight: 700; font-size: 26px; color: #0d2a23; margin-block-end: 4px; }
+.qad-contact { margin: 20px 0 0; padding: 14px 12px; border-block: 1px solid var(--qad-rule); display: grid; gap: 4px; }
+.qad-contact > div { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 8px; }
+.qad-contact dt { font-weight: 700; }
+.qad-contact dd { margin: 0; unicode-bidi: isolate; overflow-wrap: anywhere; }
+.qad-contact a { display: inline-block; min-height: 44px; line-height: 44px; color: #695328; text-underline-offset: 4px; }
+.qad-creator-dua { margin-block-start: 20px; display: grid; gap: 10px; }
+.qad-site .qad-creator-dua p:last-child { color: var(--qad-muted); font-size: 18px; border-inline-start: 0; padding: 12px 14px; background: #f6f0e1; border-radius: 10px; }
+.qad-contact > div { align-items: center; }
+.qad-creator-lines li { text-wrap: balance; }
+.qad-latin, .qad-contact a { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; }
+.qad-contact dd { overflow-wrap: normal; }
+.qad-contact a { font-size: 16px; }
+
+/* Feedback form */
+.qad-feedback { max-width: 620px; margin-inline: auto; }
+.qad-site .qad-feedback-lead { color: var(--qad-muted); margin-block: 4px 18px; }
+.qad-form { display: grid; gap: 8px; }
+.qad-form label { font-weight: 700; font-size: 18px; margin-block-start: 8px; }
+.qad-form :is(input[type=text], input[type=tel], input[type=email], textarea) { box-sizing: border-box; width: 100%; font: inherit; font-size: 18px; color: var(--qad-ink); background: #fffdf7; border: 1px solid #b59859; border-radius: 10px; padding: 10px 12px; min-height: 48px; -webkit-appearance: none; appearance: none; }
+.qad-form textarea { min-height: 170px; resize: vertical; line-height: 1.6; }
+.qad-form :is(input, textarea):focus { outline: 2px solid #97723a; outline-offset: 1px; border-color: #97723a; }
+.qad-form :is(input, textarea):user-invalid { border-color: #9a3b2e; }
+.qad-honey { position: absolute !important; left: 0; top: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; overflow: hidden; }
+.qad-submit { margin-block-start: 14px; font: inherit; font-weight: 700; font-size: 19px; min-height: 50px; padding: 8px 28px; color: #f7e9c6; background: #0d2a23; border: 1px solid #b89a58; border-radius: 10px; cursor: pointer; }
+.qad-submit:hover:not(:disabled) { background: #17402f; }
+.qad-submit:disabled { opacity: .65; cursor: default; }
+.qad-submit:focus-visible { outline: 2px solid #97723a; outline-offset: 2px; }
+.qad-site .qad-form-error { color: #9a3b2e; font-weight: 700; }
+.qad-feedback-done { text-align: center; display: grid; justify-items: center; gap: 12px; padding: 26px 14px; background: #f6f0e1; border-radius: 14px; color: #806736; }
+.qad-site .qad-feedback-done p { color: var(--qad-ink); font-size: 21px; font-weight: 700; }
+
+[hidden] { display: none !important; }
+
+.qad-note { display: flex; gap: 12px; align-items: flex-start; margin-block: 8px 14px; padding: 12px 14px; background: #f6f0e1; border: 1px solid var(--qad-rule); border-inline-start: 3px solid #ac8a4a; border-radius: 10px; color: #806736; }
+.qad-note svg { flex: none; margin-block-start: 4px; }
+.qad-site .qad-note p { color: var(--qad-ink); font-size: 17px; line-height: 1.7; }
+.qad-note a { color: #695328; font-weight: 700; text-underline-offset: 4px; }
+
+.qad-copy { font: 700 16px var(--qad-font); color:#18362b; background:#f2e8cd; border:1px solid #b59859; border-radius:6px; padding:4px 12px; min-height:44px; cursor:pointer; }
+.qad-copy:focus-visible { outline:2px solid #97723a; outline-offset:2px; }
+.qad-poem-actions { align-items:center; gap:10px; }
+.qad-copy-status { font-size:16px; }

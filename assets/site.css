@@ -186,6 +186,12 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .qad-site .qad-note p { color: var(--qad-ink); font-size: 17px; line-height: 1.7; }
 .qad-note a { color: #695328; font-weight: 700; text-underline-offset: 4px; }
 
+/* Ornamental brackets around the laqab */
+.qad-laqab { position: relative; display: inline-block; padding-inline: .8em; white-space: nowrap; }
+.qad-laqab::before, .qad-laqab::after { content: ''; position: absolute; top: 50%; width: .42em; height: 1.2em; margin-top: -.62em; border: 0 solid #d8bd82; box-sizing: border-box; }
+.qad-laqab::before { left: .05em; border-left-width: 2px; border-radius: 100% 0 0 100% / 50% 0 0 50%; }
+.qad-laqab::after { right: .05em; border-right-width: 2px; border-radius: 0 100% 100% 0 / 0 50% 50% 0; }
+
 .qad-copy { font: 700 16px var(--qad-font); color:#18362b; background:#f2e8cd; border:1px solid #b59859; border-radius:6px; padding:4px 12px; min-height:44px; cursor:pointer; }
 .qad-copy:focus-visible { outline:2px solid #97723a; outline-offset:2px; }
 .qad-poem-actions { align-items:center; gap:10px; }

@@ -17,6 +17,23 @@
 <meta name="google-site-verification" content="vumy2DcO9G4HCfnxefCwvni3QVxT_32FFdJxfg5IBl0" />
 <link rel="stylesheet" href="./assets/site.css">
 <script defer src="./assets/site.js"></script>
+<style>
+/* The historical biography on the home page. */
+.qad-bio.qad-bio-archive { max-width: 805px; }
+.qad-bio.qad-bio-archive h2 { font-size: clamp(27px, 5.2vw, 42px); line-height: 1.35; text-wrap: balance; margin: 8px auto 22px; max-width: 22ch; }
+.qad-bio-archive .qad-bio-name { padding: 12px 16px 9px; color: var(--qad-ink); border: 1px solid #ded3b9; border-inline-start: 3px solid #a98c4c; border-radius: 8px; background: #f2ecdb; line-height: 1.65; font-size: clamp(18px, 2.5vw, 21px); }
+.qad-bio-archive .qad-bio-steps { list-style: none; position: relative; margin: 25px 0 0; padding: 0; }
+.qad-bio-archive .qad-bio-steps::before { content: ''; position: absolute; inset-inline-start: 16px; inset-block: 18px; width: 1px; background: #d7c49a; }
+.qad-bio-archive .qad-bio-step { display: grid; grid-template-columns: 33px minmax(0, 1fr); gap: 13px; align-items: start; position: relative; }
+.qad-bio-archive .qad-bio-step + .qad-bio-step { margin-block-start: 21px; }
+.qad-bio-archive .qad-bio-number { display: grid; place-items: center; width: 33px; height: 33px; border-radius: 50%; border: 1px solid #c4a66c; color: #fbefd3; background: #17362a; font-size: 18px; font-weight: 700; line-height: 1; }
+.qad-bio-archive .qad-bio-entry { min-width: 0; padding-block: 1px 16px; border-block-end: 1px solid #e4dcca; }
+.qad-bio-archive .qad-bio-step:last-child .qad-bio-entry { border-block-end: 0; padding-block-end: 0; }
+.qad-bio-archive .qad-bio-entry h3 { margin: 0 0 5px; color: #18362b; font-size: clamp(21px, 3.6vw, 28px); line-height: 1.45; }
+.qad-bio-archive .qad-bio-entry p { color: var(--qad-ink); max-width: 62ch; font-size: clamp(18px, 2.5vw, 21px); line-height: 1.85; }
+.qad-bio-archive .qad-bio-entry p + p { margin-block-start: 7px; }
+@media (min-width: 740px) { .qad-bio-archive .qad-bio-step { gap: 19px; } }
+</style>
 </head>
 <body><div class="qad-site">
 <div class="qad-masthead"><nav class="qad-nav" aria-label="أقسام الموقع"><a href="./index.html" aria-current="page">الرئيسية</a><a href="./recordings/index.html">التسجيلات</a><a href="./reciters/index.html">المداح</a><a href="./madih/index.html">ديوان المديح</a><a href="./feedback/index.html">الملاحظات</a><a href="./creator/index.html">منشئ الموقع</a></nav>
@@ -26,16 +43,17 @@
     </svg>السيرة والمديح النبوي</p><h1 class="file-title">الطريقة القادرية المكاشفية</h1><p class="qad-hero-name" aria-label="الشيخ أحمد الهواري المحلبي">الشيخ أحمد الهواري <span class="qad-laqab">المحلبي</span></p><p class="qad-intro">سيرة الشيخ أحمد صالح الهواري وتسجيلاته، وديوان مديحه.</p></div><figure class="qad-portrait"><div class="qad-frame"><img src="assets/photos/portrait-ahmad-alhawari-v2.webp" alt="صورة الشيخ أحمد صالح الهواري المكاشفي القادري" width="760" height="870" fetchpriority="high"></div><figcaption>الشيخ أحمد صالح الهواري المكاشفي القادري</figcaption></figure></div>
 </div>
 <main>
-<section class="qad-bio"><div class="qad-ornament" aria-hidden="true"><span></span><svg width="28" height="28" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+<section class="qad-bio qad-bio-archive" aria-labelledby="qad-bio-title"><div class="qad-ornament" aria-hidden="true"><span></span><svg width="28" height="28" viewBox="0 0 48 48" fill="none" aria-hidden="true">
         <path d="M24 2 30.4 11.6 42 6l-5.6 11.6L46 24l-9.6 6.4L42 42l-11.6-5.6L24 46l-6.4-9.6L6 42l5.6-11.6L2 24l9.6-6.4L6 6l11.6 5.6L24 2Z" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round"/>
         <path d="m24 12 12 12-12 12-12-12 12-12Z" stroke="currentColor" stroke-width="1"/><circle cx="24" cy="24" r="3.5" fill="currentColor"/>
-    </svg><span></span></div><h2>سيرة الشيخ</h2><div class="qad-bio-text">
-<p class="file-p">الاسم : الشيخ احمد صالح الهوارى المكاشفي القادري</p>
-<p class="file-p">ولد بقرية الديكية ريفي ابو حراز غرب مدينة الابيض بتاريخ ۱۹۳۸ م .</p>
-<p class="file-p">تلقي تعليمه الديني بخلوة القرية على يد الفكي عبد الله وبعد ذلك انتقل لطلب القرآن بخلوة الشيخ العشا بقرية الفريع الجوامعة وهو من تلاميذ الشيخ المكاشفي.</p>
-<p class="file-p">ثم توجه الي الجزيرة لمسجد الشيخ الكبير والمربي الشهير العارف بالله الشيخ عبد الباقي المكاشفي بقرية الشكينيبة ريفي المناقل حيث أخذ عليه بيعت الطريقة القادرية طريقة السير والسلوك واجازه بالمشيخة وتربية المريدين وتعليم القرآن وأمره بالاقامة بمدينة الابيض والجمعة والجماعة والاستقامة علي الكتاب والسنة وإحياء الليالي بذكر الله قياماً وقعوداً وصوما واجتهاداً وثباتاً وعزماً وصبراً.</p>
-<p class="file-p">والحمد لله لقد شهدت له هذه المدينة واهلها بذلك منذ عام ١٩٥٣ م حيث أسس مسجده وخلوة القرآن بها منذ ذلك الحين وحتي الآن .</p>
-</div></section>
+    </svg><span></span></div><h2 id="qad-bio-title">سيرة الشيخ أحمد صالح الهواري المكاشفي القادري</h2><p class="qad-bio-name"><strong>الاسم:</strong> الشيخ أحمد صالح الهواري المكاشفي القادري.</p>
+<ol class="qad-bio-steps" role="list">
+<li class="qad-bio-step"><span class="qad-bio-number" aria-hidden="true">١</span><div class="qad-bio-entry"><h3>المولد والنشأة</h3><p>وُلد الشيخ أحمد صالح الهواري بقرية الديكية، ريفي أبو حراز، غرب مدينة الأبيض، وذلك بتاريخ 1938م.</p></div></li>
+<li class="qad-bio-step"><span class="qad-bio-number" aria-hidden="true">٢</span><div class="qad-bio-entry"><h3>النشأة العلمية وطلب القرآن الكريم</h3><p>تلقى تعليمه الديني بخلوة قريته على يد الفكي عبد الله، ثم انتقل لطلب القرآن الكريم بخلوة الشيخ العشا بقرية الفريع الجوامعة، وكان الشيخ العشا من تلاميذ الشيخ المكاشفي.</p></div></li>
+<li class="qad-bio-step"><span class="qad-bio-number" aria-hidden="true">٣</span><div class="qad-bio-entry"><h3>الرحلة العلمية والتربوية</h3><p>بعد ذلك توجه إلى الجزيرة، إلى مسجد الشيخ الكبير والمربي الشهير العارف بالله الشيخ عبد الباقي المكاشفي، بقرية التكينة، ريفي المناقل.</p><p>وهناك أخذ الطريقة القادرية، وتلقى التربية والسلوك، وأجيز بالمشيخة، وتولى تربية المريدين وتعليم القرآن الكريم.</p></div></li>
+<li class="qad-bio-step"><span class="qad-bio-number" aria-hidden="true">٤</span><div class="qad-bio-entry"><h3>الاستقرار والدعوة والإرشاد</h3><p>أمره شيخه بالإقامة بمدينة الأبيض، حيث انصرف إلى تعليم القرآن وتربية المريدين، وإحياء مجالس الذكر، والدعوة إلى الاستقامة على الكتاب والسنة.</p><p>وكان يحث على المحافظة على الجمعة والجماعة، وإحياء الليالي بذكر الله قياماً وقعوداً، والصوم، والاجتهاد في العبادة، والثبات على الطاعة والصبر.</p></div></li>
+<li class="qad-bio-step"><span class="qad-bio-number" aria-hidden="true">٥</span><div class="qad-bio-entry"><h3>أثره في مدينة الأبيض</h3><p>وقد شهدت له مدينة الأبيض وأهلها بأثره الطيب منذ عام 1953م، حيث أسس مسجده وخلوة القرآن، واستمر عطاؤه في التعليم والإرشاد وخدمة القرآن الكريم حتى الآن.</p></div></li>
+</ol></section>
 </main>
 <footer class="qad-footer"><div class="qad-footer-mark"><svg width="20" height="20" viewBox="0 0 48 48" fill="none" aria-hidden="true">
         <path d="M24 2 30.4 11.6 42 6l-5.6 11.6L46 24l-9.6 6.4L42 42l-11.6-5.6L24 46l-6.4-9.6L6 42l5.6-11.6L2 24l9.6-6.4L6 6l11.6 5.6L24 2Z" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round"/>

@@ -1,0 +1,97 @@
+name: Copy legacy reciter recordings
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: qadiriyya-legacy-copy
+  cancel-in-progress: false
+jobs:
+  copy-originals:
+    if: github.ref == 'refs/heads/main' && github.repository == 'Elmokashfi-Elgonied/qadiriyya-mukashifiyya'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Verify original blobs and copy the 33 audio files
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          umask 077
+          work=$(mktemp -d)
+          trap 'rm -rf "$work"' EXIT
+          cat > "$work/askpass" <<'AUTHQAD'
+          #!/bin/sh
+          case "$1" in
+            *Username*) printf '%s\n' x-access-token ;;
+            *Password*) printf '%s\n' "$GH_TOKEN" ;;
+            *) exit 1 ;;
+          esac
+          AUTHQAD
+          chmod 700 "$work/askpass"
+          export GIT_ASKPASS="$work/askpass" GIT_TERMINAL_PROMPT=0
+          repo=https://github.com/Elmokashfi-Elgonied/qadiriyya-mukashifiyya.git
+          git clone --single-branch --depth=1 --branch main "$repo" "$work/target"
+          git init -q "$work/Elmokashfi"
+          git -C "$work/Elmokashfi" fetch --quiet --depth=1 https://github.com/Elmokashfi-Elgonied/Elmokashfi.git 3288a3ff52556e3f375e2ff2a0e25ce281961ef2
+          test "$(git -C "$work/Elmokashfi" rev-parse FETCH_HEAD)" = 3288a3ff52556e3f375e2ff2a0e25ce281961ef2
+          git init -q "$work/Nazir"
+          git -C "$work/Nazir" fetch --quiet --depth=1 https://github.com/Elmokashfi-Elgonied/Nazir.git 80f590f1419ed67f280c754d64ad15fc4f147bc8
+          test "$(git -C "$work/Nazir" rev-parse FETCH_HEAD)" = 80f590f1419ed67f280c754d64ad15fc4f147bc8
+          cd "$work/target"
+          n=0
+          while IFS='|' read -r source_repo source_path dest size oid; do
+            git -C "$work/$source_repo" cat-file blob "FETCH_HEAD:$source_path" > "$work/track"
+            test "$(wc -c < "$work/track")" -eq "$size"
+            test "$(git hash-object "$work/track")" = "$oid"
+            if [ -e "$dest" ]; then
+              cmp "$work/track" "$dest"
+            else
+              install -D -m 644 "$work/track" "$dest"
+            fi
+            git add -- "$dest"
+            n=$((n + 1))
+          done <<'TRACKSQAD'
+          Elmokashfi|Mokashfi/1.mp3|recordings/al-mukashifi/legacy-1.mp3|6219650|febf6912931afd366d57d700fd0689a98c2b6730
+          Elmokashfi|Mokashfi/2.mp3|recordings/al-mukashifi/legacy-2.mp3|21128627|1d4b138783424c1c1ad39a3d4c9ef986422f216c
+          Elmokashfi|Mokashfi/3.mp3|recordings/al-mukashifi/legacy-3.mp3|6807552|fcd40cc9959e6fcda13110e2ebcac7ea6a7ffd43
+          Elmokashfi|Mokashfi/4.mp3|recordings/al-mukashifi/legacy-4.mp3|452712|0cd8257aeb163558cf3cc63a622bdd70e7caf624
+          Elmokashfi|Mokashfi/5.mp3|recordings/al-mukashifi/legacy-5.mp3|7251072|fefec4589318a1538016528feda5ef32383445a8
+          Elmokashfi|Mokashfi/6.mp3|recordings/al-mukashifi/legacy-6.mp3|7085539|bdded785766fd1c28580a711f2e5d6c8c609cc9a
+          Elmokashfi|Mokashfi/7.mp3|recordings/al-mukashifi/legacy-7.mp3|8250552|39d861f68d7228d5f4347785f67ed48a6f81cf1a
+          Elmokashfi|Mokashfi/7.1.wav|recordings/al-mukashifi/legacy-7-1.wav|2864044|a0349672e02022665ec2358e0e23457ef34eb95a
+          Elmokashfi|Mokashfi/7.2.mp3|recordings/al-mukashifi/legacy-7-2.mp3|865484|d001dcf0d4c868e2c887419df6d09eb1df1ad8a5
+          Elmokashfi|Mokashfi/7.3.mp3|recordings/al-mukashifi/legacy-7-3.mp3|9598069|9692215854f2739c1bd0ee694e900b3580e99acf
+          Elmokashfi|Mokashfi/7.4.mp3|recordings/al-mukashifi/legacy-7-4.mp3|1580392|5f583a3c4182b738157a40bb1e4ede669d42c10b
+          Elmokashfi|Mokashfi/7.5.wav|recordings/al-mukashifi/legacy-7-5.wav|3874860|9495688fa6b8c8141c3b50adedf9e1ccfc4f4d82
+          Elmokashfi|Mokashfi/7.6.mp3|recordings/al-mukashifi/legacy-7-6.mp3|4347656|96556255fb57716efb19ed1d3d8f1417ec815bfd
+          Elmokashfi|Mokashfi/8.MP3|recordings/al-mukashifi/legacy-8.mp3|11077974|9259479d714033f0d0ca06ed5a987384e94f640e
+          Elmokashfi|Mokashfi/9.mp3|recordings/al-mukashifi/legacy-9.mp3|4426846|76f0d90db3c47c2581d12840f5cf9af04592f63a
+          Elmokashfi|Mokashfi/10.mp3|recordings/al-mukashifi/legacy-10.mp3|5771973|ce258ac91f33b8ab52012ce6c5225b1f463915c4
+          Elmokashfi|Mokashfi/11.mp3|recordings/al-mukashifi/legacy-11.mp3|4452008|7fd5d0acbf32bd681eb8924f78c6539477687434
+          Elmokashfi|Mokashfi/12.mp3|recordings/al-mukashifi/legacy-12.mp3|1646592|8f8ea232fd356ea01c5dc6ae7ebf4bc28330fef4
+          Nazir|m/1.mp3|recordings/al-nazir/legacy-1.mp3|5101842|321497645ab01c0a4d3bf438a7220b6962c989de
+          Nazir|m/2.mp3|recordings/al-nazir/legacy-2.mp3|7392990|a8678e71b8477e8d62fbbd009bfabc0257c49372
+          Nazir|m/3.mp3|recordings/al-nazir/legacy-3.mp3|4936017|6165e92bc91f6b7076ec040b136bb7f5eb2ea4d8
+          Nazir|m/4.mp3|recordings/al-nazir/legacy-4.mp3|4284628|3025468a0bf15bff1f5ee41e2a88bbfa615bc0b5
+          Nazir|m/5.mp3|recordings/al-nazir/legacy-5.mp3|5260458|68b4250401700def16a16ba673de79333abd3846
+          Nazir|m/6.mp3|recordings/al-nazir/legacy-6.mp3|3899374|a6a993d3eb4af1ecb2a2ebb7303bc5988bf75381
+          Nazir|m/7.mp3|recordings/al-nazir/legacy-7.mp3|3245163|bccbc868488e34f42c7fb8b04dc5e2cec6c9d473
+          Nazir|m/8.mp3|recordings/al-nazir/legacy-8.mp3|2247605|90bbf5c9942ba3ef0764fa4f2ce16eb726a2a07b
+          Nazir|m/9.mp3|recordings/al-nazir/legacy-9.mp3|2298212|23fef1b582f298b889a9d384e01d6d2115d700e8
+          Nazir|m/10.mp3|recordings/al-nazir/legacy-10.mp3|2174147|972f39855ddac15f0ee9d97077bcc8e47cef5e8e
+          Nazir|m/11.mp3|recordings/al-nazir/legacy-11.mp3|3518311|e27a924fd2d7264a901d63fe187494c4ec1eab2a
+          Nazir|m/12.m4a|recordings/al-nazir/legacy-12.m4a|3778806|ebc6c8a948dbe7cf9ad0a001f76147ea0b057aac
+          Nazir|m/13.m4a|recordings/al-nazir/legacy-13.m4a|968961|2d549db047e394e72e75a179f5ddb729620feda1
+          Nazir|m/14.m4a|recordings/al-nazir/legacy-14.m4a|3489442|647d62279523610caf52431bf84b416f126c32a1
+          Nazir|m/15.m4a|recordings/al-nazir/legacy-15.m4a|6321874|df760ab999edb4f5750b9dd77c8511be517f608a
+          TRACKSQAD
+          test "$n" -eq 33
+          if git diff --cached --quiet; then
+            printf '%s\n' 'All 33 matching originals already present.'
+          else
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Copy 33 original reciter recordings'
+            git push origin HEAD:refs/heads/main
+            printf '%s\n' '33 originals verified and copied.'
+          fi

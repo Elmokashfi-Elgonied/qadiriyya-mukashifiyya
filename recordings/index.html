@@ -25,7 +25,25 @@
     </svg><h1 class="file-title">التسجيلات</h1><p>صوت وفيديو للشيخ أحمد صالح الهواري</p></div>
 </div>
 <main>
-<section class="qad-content "><div class="qad-recordings"><section class="qad-library"><h2>تسجيلات صوتية</h2><div class="qad-empty"><span class="qad-icon"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" aria-hidden="true"><path d="M5 13v6m5-10v14m6-18v22m6-18v14m5-10v6"/></svg></span><p class="qad-empty-title">تُضاف قريباً</p><p>ستجد هنا التسجيلات الصوتية للشيخ.</p></div></section><section class="qad-library"><h2>تسجيلات مرئية</h2><div class="qad-empty"><span class="qad-icon"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" aria-hidden="true"><rect x="4" y="6" width="24" height="20" rx="4"/><path d="m13 11 8 5-8 5v-10Z"/></svg></span><p class="qad-empty-title">تُضاف قريباً</p><p>ستجد هنا التسجيلات الفيديو للشيخ.</p></div></section></div></section>
+<section class="qad-content "><div class="qad-recordings"><section class="qad-library"><h2>تسجيلات صوتية</h2><div class="qad-empty"><span class="qad-icon"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" aria-hidden="true"><path d="M5 13v6m5-10v14m6-18v22m6-18v14m5-10v6"/></svg></span><p class="qad-empty-title">تُضاف قريباً</p><p>ستجد هنا التسجيلات الصوتية للشيخ.</p></div></section><section class="qad-library"><h2>تسجيلات مرئية</h2><div class="qad-recording"><h3>دعاء الشيخ أحمد صالح الهواري</h3><p class="qad-recording-credit">المصدر: يوتيوب · <bdi dir="ltr">٣:٢٥</bdi></p><button type="button" class="qad-submit" id="qad-play-dua" hidden>تشغيل الفيديو</button><div id="qad-dua-frame"></div><a class="qad-back" href="https://youtu.be/hHK4EdCnQ9U" target="_blank" rel="noopener noreferrer">شاهد على يوتيوب ↗</a></div>
+<script>
+(() => {
+  const play = document.getElementById('qad-play-dua');
+  play.hidden = false;
+  play.addEventListener('click', () => {
+    const frame = document.createElement('iframe');
+    frame.title = 'دعاء الشيخ أحمد صالح الهواري';
+    frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    frame.style.cssText = 'display:block;width:100%;aspect-ratio:4/3;min-height:200px;border:0;margin-block-start:8px;border-radius:8px';
+    frame.src = 'https://www.youtube-nocookie.com/embed/hHK4EdCnQ9U?autoplay=1';
+    document.getElementById('qad-dua-frame').append(frame);
+    play.hidden = true;
+    frame.focus();
+  }, {once:true});
+})();
+</script></section></div></section>
 </main>
 <footer class="qad-footer"><div class="qad-footer-mark"><svg width="20" height="20" viewBox="0 0 48 48" fill="none" aria-hidden="true">
         <path d="M24 2 30.4 11.6 42 6l-5.6 11.6L46 24l-9.6 6.4L42 42l-11.6-5.6L24 46l-6.4-9.6L6 42l5.6-11.6L2 24l9.6-6.4L6 6l11.6 5.6L24 2Z" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round"/>

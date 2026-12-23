@@ -61,3 +61,13 @@ document.addEventListener('click', async function (event) {
     if (willOpen) setTimeout(function () { try { current.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) { current.scrollIntoView(); } }, 30);
   });
 })();
+
+// Audio controls never play over each other, even on pages with several recordings.
+document.addEventListener('play', function (event) {
+  var playing = event.target;
+  if (!(playing instanceof HTMLAudioElement)) return;
+  var players = document.querySelectorAll('audio');
+  for (var i = 0; i < players.length; i++) {
+    if (players[i] !== playing && !players[i].paused) players[i].pause();
+  }
+}, true);
